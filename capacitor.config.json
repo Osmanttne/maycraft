@@ -3,5 +3,15 @@
   "appName": "MayCraft",
   "webDir": "www",
   "backgroundColor": "#0b1022",
-  "android": { "allowMixedContent": false, "captureInput": false, "webContentsDebuggingEnabled": false }
+  "android": {
+    "allowMixedContent": false,
+    "captureInput": false,
+    "webContentsDebuggingEnabled": false
+  },
+  "ios": {
+    "scrollEnabled": false,
+    "contentInset": "never",
+    "allowsLinkPreview": false,
+    "backgroundColor": "#0b1022"
+  }
 }
