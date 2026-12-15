@@ -168,10 +168,10 @@ class Game {
     $('clickToPlay').addEventListener('mousedown', () => { initAudio(); this.lock(); });
     // title buttons
     $('btnContinue').onclick = () => { initAudio(); this.continueGame(); };
-    $('btnNew').onclick = () => { initAudio(); $('titleButtons').hidden = true; $('newGame').hidden = false; $('newWarn').hidden = !this.peekSave; this.ui.coursePicker($('coursePick'), this.peekSave?.course || DEFAULT_COURSE); $('heroName').focus(); };
+    $('btnNew').onclick = () => { initAudio(); $('titleButtons').hidden = true; $('newGame').hidden = false; $('newWarn').hidden = !this.peekSave; this.ui.coursePicker($('coursePick'), this.peekSave?.course || DEFAULT_COURSE); if (!TOUCH) $('heroName').focus(); }; // touch: keyboard only when the name box is tapped
     $('btnNewBack').onclick = () => { $('titleButtons').hidden = false; $('newGame').hidden = true; };
     $('btnNewGo').onclick = () => this.newGame($('heroName').value.trim() || 'Explorer', this.ui.pickedCourse);
-    $('heroName').addEventListener('keydown', e => { if (e.key === 'Enter') $('btnNewGo').click(); });
+    $('heroName').addEventListener('keydown', e => { if (e.key === 'Enter') { if (TOUCH) $('heroName').blur(); else $('btnNewGo').click(); } }); // touch: the keyboard's enter key just closes the keyboard
     $('btnParentT').onclick = () => this.ui.open('parentT');
     $('btnJoinT').onclick = () => { initAudio(); this.ui.open('joinT'); };
     $('btnSettingsT').onclick = () => this.ui.open('settingsT');

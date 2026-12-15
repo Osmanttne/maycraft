@@ -6,7 +6,7 @@ import { AVATAR_OPTIONS, AvatarPreview, optionLock, randomAvatar, fixAvatar } fr
 import { TOPICS, TOPIC, ALL_TOPICS, COURSES, COURSE, COURSE_BY_ID, DEFAULT_COURSE } from './math.js';
 import { CHAPTERS, RECIPES, PETS, SHOP, RANK_TITLES, rankOf, xpForRank, SAGE_NAME } from './content.js';
 import { sfx } from './audio.js';
-import { touchText } from './platform.js';
+import { touchText, TOUCH } from './platform.js';
 import { PHRASES } from './net.js';
 
 async function hashPin(pin) {
@@ -145,9 +145,9 @@ export class UI {
     <div class="col" style="margin-top:14px">
       <button class="go big" data-act="close">Resume</button>
       <button data-open="journal">Journal (J)</button><button data-open="codex">Math Codex (C)</button>
-      <button data-open="inv">Pack & crafting (E)</button><button data-open="avatar">My avatar 👕</button><button data-open="mp">Play together 👫</button><button data-open="settings">Settings</button>
+      <button data-open="inv">Pack & crafting (E)</button><button data-open="avatar">My avatar 👕</button>${this.game.net.available ? '<button data-open="mp">Play together 👫</button>' : ''}<button data-open="settings">Settings</button>
       <button data-open="parent">Parent corner</button>
-      <button data-act="fullscreen">Toggle full screen (F11)</button>
+      ${TOUCH ? '' : '<button data-act="fullscreen">Toggle full screen (F11)</button>'}
       <button class="danger" data-act="quit">Save & quit to title</button></div>`;
   }
 

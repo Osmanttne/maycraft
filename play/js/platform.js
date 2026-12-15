@@ -4,6 +4,7 @@
 const q = new URLSearchParams(location.search);
 
 export const WEB = !window.api;
+export const APP = !!window.Capacitor; // inside the Android/iOS app (the app itself handles full screen)
 export const TOUCH = q.has('touch') || (q.get('touch') !== '0' && (matchMedia('(pointer: coarse)').matches || navigator.maxTouchPoints > 1) && !matchMedia('(pointer: fine)').matches);
 export const VERSION = '1.2.0';
 
@@ -43,7 +44,7 @@ if (WEB) {
 
 // Phones: go full screen and lock to landscape on the first tap (ignored where not allowed)
 export function goFullscreen() {
-  if (!TOUCH || q.has('autotest') || document.fullscreenElement || !document.documentElement.requestFullscreen) return;
+  if (!TOUCH || APP || q.has('autotest') || document.fullscreenElement || !document.documentElement.requestFullscreen) return;
   document.documentElement.requestFullscreen({ navigationUI: 'hide' }).then(() => screen.orientation?.lock?.('landscape').catch(() => {})).catch(() => {});
 }
 
@@ -63,7 +64,9 @@ const TOUCH_WORDS = [
   [/[Pp]ress (?:<b>)?J(?:<\/b>)?(?![a-z])/g, m => (m[0] === 'P' ? 'T' : 't') + 'ap 📜'],
   [/[Pp]ress (?:<b>)?F(?:<\/b>)?(?![a-z0-9])/g, m => (m[0] === 'P' ? 'T' : 't') + 'ap 🍎'],
   [/[Pp]ress (?:<b>)?V(?:<\/b>)?(?![a-z])/g, m => (m[0] === 'P' ? 'T' : 't') + 'ap 👁'],
-  [/[Pp]ress (?:<b>)?T(?:<\/b>)?(?![a-z])/g, m => (m[0] === 'P' ? 'T' : 't') + 'ap 💬']
+  [/[Pp]ress (?:<b>)?T(?:<\/b>)?(?![a-z])/g, m => (m[0] === 'P' ? 'T' : 't') + 'ap 💬'],
+  [/ \((?:[A-Z]|F\d{1,2}|Esc)\)/g, ''], // key hints on buttons, like "Journal (J)"
+  [/[Mm]ouse (sensitivity|speed)/g, (m, w) => (m[0] === 'M' ? 'L' : 'l') + 'ook ' + w]
 ];
 export function touchText(s) {
   if (!TOUCH || typeof s !== 'string') return s;

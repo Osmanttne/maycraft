@@ -1,14 +1,15 @@
 {
- "version": "1.1.0",
- "file": "maycraft-1.1.0.asar",
- "sha256": "b084a809a6bcbb62b79a5d2a8a2e4cb5879dba765fd4203d0af99f06eff60e23",
- "size": 2041484,
+ "version": "1.2.0",
+ "file": "maycraft-1.2.0.asar",
+ "sha256": "e2a8f789a43ae30c82e339ab9d375615aa035001584a93769ad2d3c20f8078c3",
+ "size": 2219285,
  "electron": "33.2.1",
  "notes": [
-  "Food bar, berries, apples and farming",
-  "Doors, beds and ladders",
-  "Create your own avatar",
-  "Play together on the same home Wi-Fi",
-  "Setup wizard and in-game updates"
+  "Pick your math level: 13 levels from Kindergarten to Calculus",
+  "Each level has its own story chapters, lessons and puzzles",
+  "The island heals as you play: every crystal brings back color, a light beam and sparkles",
+  "Review any level from the Codex and any chapter from the Journal",
+  "Switch levels any time in Settings, your progress in each is kept",
+  "Type fractions like 3/4 as answers"
  ]
 }

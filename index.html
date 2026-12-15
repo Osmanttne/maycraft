@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>MayCraft: a block-building adventure powered by pre-algebra</title>
-<meta name="description" content="MayCraft is a free 3D block-building adventure for Windows where kids mine, build and go on quests by solving pre-algebra problems.">
+<title>MayCraft: a block-building math adventure from kindergarten to calculus</title>
+<meta name="description" content="MayCraft is a free 3D block-building adventure where kids mine, build and go on quests by solving math problems, with 13 levels from kindergarten to calculus. For Windows, and in the browser on tablets and phones.">
 <meta property="og:title" content="MayCraft">
-<meta property="og:description" content="A free 3D block-building adventure where pre-algebra is your superpower. Mine, build, beat bosses, and learn along the way.">
+<meta property="og:description" content="A free 3D block-building adventure where math is your superpower, from kindergarten to calculus. Mine, build, beat bosses, and learn along the way.">
 <meta property="og:image" content="img/share.jpg">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
@@ -127,6 +127,10 @@ details p { margin: 0 0 18px; color: var(--muted); }
 .cta img { width: 120px; margin: 0 auto 14px; border-radius: 24%; filter: drop-shadow(0 0 30px rgba(80, 170, 255, .5)); }
 footer { padding: 34px 0; color: var(--muted); font-size: 14px; text-align: center; border-top: 1px solid var(--line); }
 footer p { margin: 4px 0; }
+.opts .step::before { display: none; }
+.opts .step { padding-top: 22px; }
+.orhead { margin: 40px 0 6px; font-size: 26px; }
+@media (min-width: 700px) { .hero .btn.ghost { margin-left: 10px; vertical-align: top; } }
 </style>
 </head>
 <body>
@@ -137,12 +141,13 @@ footer p { margin: 4px 0; }
   <div class="inner wrap">
     <img class="logo" src="img/logo.png" alt="MayCraft logo">
     <h1><span class="a">MAY</span><span class="b">CRAFT</span></h1>
-    <p class="tag">A block-building adventure where <em>pre-algebra is your superpower</em>.</p>
+    <p class="tag">A block-building adventure where <em>math is your superpower</em>, from kindergarten to calculus.</p>
     <a class="btn dl" href="#">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M6 10l6 6 6-6M4 20h16"/></svg>
       Download for Windows
     </a>
-    <div class="meta"><span>Free</span><span>Windows 10 &amp; 11</span><span>Plays offline</span><span>No ads</span></div>
+    <a class="btn ghost" href="play/">Play on a tablet or phone</a>
+    <div class="meta"><span>Free</span><span>13 grade levels</span><span>Windows, iPad &amp; Android</span><span>No ads</span></div>
   </div>
   <a class="scroll" href="#features" aria-label="Scroll down"></a>
 </header>
@@ -179,7 +184,46 @@ footer p { margin: 4px 0; }
     </div>
 
     <div class="sub">
-    <p class="kicker">New in version 1.1</p>
+    <p class="kicker">New in version 1.2</p>
+    <h2>Every grade, one adventure</h2>
+
+    <div class="row">
+      <div>
+        <h3>Pick your math level</h3>
+        <p>Thirteen levels, from counting in Kindergarten to derivatives in Grade 12. Each one has its own six-chapter story, its own lessons and its own puzzles, all freshly made every time so there's always new practice.</p>
+        <p>Switch levels any time in Settings. Your pack, rank and world stay the same, and each level remembers where you left off.</p>
+      </div>
+      <img src="img/levels.jpg" alt="The new adventure screen with 13 math levels to pick from">
+    </div>
+
+    <div class="row flip">
+      <div>
+        <h3>Watch the island heal</h3>
+        <p>The Glitch has drained Cubeland of its color. Every Number Crystal you win back brings it back to life: brighter colors, a clearer sky, a beam of light rising from the Academy and sparkles where the glitch static used to be. Bring all six home for a rainbow.</p>
+      </div>
+      <img src="img/heal.jpg" alt="The healed island with six light beams and a rainbow over the Academy">
+    </div>
+
+    <div class="row">
+      <div>
+        <h3>Review anything, any time</h3>
+        <p>Studying for a test? Jump straight to it. The Math Codex has every lesson from every level, with practice problems for each one, and the quest journal lets you practice any chapter, even ones the story hasn't reached yet. No need to start from the beginning.</p>
+      </div>
+      <img src="img/codex.jpg" alt="The Math Codex showing Grade 11 lessons with level buttons from K to 12">
+    </div>
+
+    <div class="row flip">
+      <div>
+        <h3>Play on a tablet or phone</h3>
+        <p>MayCraft now has touch controls: a joystick to walk, drag to look around, tap to build and talk, press and hold to dig. Typed answers use a built-in number pad, so the keyboard never covers the puzzle.</p>
+        <p><a href="play/">Play in your browser</a> on an iPad or Android tablet or phone, no install needed. An Android app is on its way to Google Play.</p>
+      </div>
+      <img src="img/tablet.jpg" alt="MayCraft on an Android phone with the touch buttons">
+    </div>
+    </div>
+
+    <div class="sub">
+    <p class="kicker">Build, explore, play together</p>
     <h2>Make it yours, and play together</h2>
 
     <div class="row">
@@ -221,16 +265,23 @@ footer p { margin: 4px 0; }
 
 <section class="alt center" id="chapters">
   <div class="wrap">
-    <p class="kicker">Six chapters, six crystals</p>
-    <h2>A full pre-algebra course, hidden in an adventure</h2>
-    <p class="lead">Each chapter focuses on a few topics and ends with a boss. Win all six Number Crystals to save Cubeland.</p>
+    <p class="kicker">13 levels, 110 topics</p>
+    <h2>A full year of math in every level</h2>
+    <p class="lead">Each level is a six-chapter story with lessons, practice and a boss at the end of every chapter. Win all six Number Crystals to save Cubeland.</p>
     <div class="chapters">
-      <div class="ch" style="color:#ff7a59"><div><small>Chapter 1</small><h3>Below Zero</h3><p>Adding &amp; subtracting negative numbers</p></div></div>
-      <div class="ch" style="color:#ffd166"><div><small>Chapter 2</small><h3>Power Up</h3><p>Exponents, place value &amp; powers of 10</p></div></div>
-      <div class="ch" style="color:#7ee36b"><div><small>Chapter 3</small><h3>Order in the Caves</h3><p>Multiplying &amp; dividing negatives, order of operations</p></div></div>
-      <div class="ch" style="color:#5fd4ff"><div><small>Chapter 4</small><h3>The Unknown</h3><p>Solving for x, distributive property, like terms</p></div></div>
-      <div class="ch" style="color:#c58bff"><div><small>Chapter 5</small><h3>Roots &amp; Right Triangles</h3><p>Absolute value, square roots, the Pythagorean theorem</p></div></div>
-      <div class="ch" style="color:#ff8ad8"><div><small>Chapter 6</small><h3>Measure the Realm</h3><p>Unit multipliers and a mixed final review</p></div></div>
+      <div class="ch" style="color:#7bd389"><div><small>Kindergarten</small><h3>Number Sprouts</h3><p>Counting, adding and taking away, shapes and clocks</p></div></div>
+      <div class="ch" style="color:#5fd3c6"><div><small>Grade 1</small><h3>Adding Adventures</h3><p>Addition and subtraction facts, tens and ones, coins</p></div></div>
+      <div class="ch" style="color:#54a0ff"><div><small>Grade 2</small><h3>Big Number Builders</h3><p>Adding and subtracting with regrouping, money, time</p></div></div>
+      <div class="ch" style="color:#8e7dff"><div><small>Grade 3</small><h3>Multiplication Mines</h3><p>Times tables, multi-digit multiplying, area</p></div></div>
+      <div class="ch" style="color:#c58bff"><div><small>Grade 4</small><h3>Division Depths</h3><p>Division facts, long division, remainders, primes</p></div></div>
+      <div class="ch" style="color:#ff6bcb"><div><small>Grade 5</small><h3>Fraction Forest</h3><p>Equivalent fractions, adding, multiplying and dividing them</p></div></div>
+      <div class="ch" style="color:#ff7a59"><div><small>Grade 6</small><h3>Decimal Dunes</h3><p>Decimals, percents and circles</p></div></div>
+      <div class="ch" style="color:#feca57"><div><small>Grade 7</small><h3>Pre-Algebra Peaks</h3><p>Negative numbers, exponents, solving for x</p></div></div>
+      <div class="ch" style="color:#1dd1a1"><div><small>Grade 8</small><h3>Algebra Island</h3><p>Equations, slope, systems, polynomials, factoring</p></div></div>
+      <div class="ch" style="color:#48dbfb"><div><small>Grade 9</small><h3>Geometry Grotto</h3><p>Angles, area, volume, similar and right triangles</p></div></div>
+      <div class="ch" style="color:#5f9bff"><div><small>Grade 10</small><h3>Algebra II Caverns</h3><p>Functions, quadratics, complex numbers, logarithms</p></div></div>
+      <div class="ch" style="color:#ff9f43"><div><small>Grade 11</small><h3>Trig Summit</h3><p>Radians, the unit circle, sequences, matrices, vectors</p></div></div>
+      <div class="ch" style="color:#ff5964"><div><small>Grade 12</small><h3>Calculus Cosmos</h3><p>Limits, derivatives and integrals</p></div></div>
     </div>
   </div>
 </section>
@@ -241,9 +292,9 @@ footer p { margin: 4px 0; }
       <div>
         <p class="kicker">For parents &amp; teachers</p>
         <h3 style="font-size:40px">See exactly what they're learning</h3>
-        <p>The <b>Parent corner</b> on the title screen shows accuracy for every topic, best streaks, time played and recent mistakes, so you know where to help.</p>
+        <p>The <b>Parent corner</b> on the title screen shows accuracy for every topic in every level they've played, best streaks, time played and recent mistakes, so you know where to help.</p>
         <ul>
-          <li>Choose which topics appear in Settings</li>
+          <li>Pick the math level, and which topics appear, in Settings</li>
           <li>Easier, Normal or Challenge difficulty</li>
           <li>Friendly Glitchlings that never hurt you, or turn them off</li>
           <li>Normal, Gentle or Off hunger</li>
@@ -261,13 +312,19 @@ footer p { margin: 4px 0; }
 <section class="center" id="install">
   <div class="wrap">
     <p class="kicker">Install in about a minute</p>
-    <h2>Get MayCraft on your PC</h2>
-    <p class="lead">No account and no internet needed once it's installed.</p>
+    <h2>Get MayCraft</h2>
+    <p class="lead">On Windows, download it once and play offline. On a tablet or phone, play right in the browser. No accounts, ever.</p>
     <div class="steps">
       <div class="step"><h3>Download</h3><p>Click <b>Download for Windows</b> and save <b>MayCraft-Setup.zip</b> (about 100&nbsp;MB).</p></div>
       <div class="step"><h3>Extract</h3><p>Right-click the ZIP in your Downloads folder and choose <b>Extract All</b>, then <b>Extract</b>.</p></div>
       <div class="step"><h3>Run setup</h3><p>Open the extracted folder and double-click <b>Install MayCraft</b>. The setup wizard lets a grown-up pick shortcuts, updates, playing together and a parent PIN.</p></div>
       <div class="step"><h3>Play!</h3><p>MayCraft starts when setup finishes. From now on, new versions install from inside the game.</p></div>
+    </div>
+    <h3 class="orhead">More ways to play</h3>
+    <div class="steps opts">
+      <div class="step"><h3>iPad &amp; iPhone</h3><p>Open <a href="play/">MayCraft in Safari</a>, tap <b>Share → Add to Home Screen</b>, then play from the new icon, full screen like an app.</p></div>
+      <div class="step"><h3>Android</h3><p>Open <a href="play/">MayCraft in Chrome</a> and turn the device sideways. The Google Play app is coming soon.</p></div>
+      <div class="step"><h3>Microsoft Store</h3><p>Coming soon, for one-click installs and automatic updates on Windows.</p></div>
     </div>
     <div class="note"><b>Seeing "Windows protected your PC"?</b> Windows shows this for new games from small developers that haven't paid for a code-signing certificate. Click <b>More info</b>, then <b>Run anyway</b>.</div>
   </div>
@@ -277,15 +334,15 @@ footer p { margin: 4px 0; }
   <div class="wrap">
     <h2 class="center">Questions</h2>
     <div class="faq">
-      <details><summary>What ages is it for?</summary><p>It's made for kids learning pre-algebra, usually around ages 10 to 14. If you can use a mouse and keyboard and know your times tables, you're ready.</p></details>
+      <details><summary>What ages is it for?</summary><p>Kindergarten through 12th grade, roughly ages 5 to 18. Pick the level that matches the school year when starting an adventure, and switch any time in Settings. Younger players may want a grown-up nearby to help read the quests.</p></details>
       <details><summary>Does it cost anything?</summary><p>No. MayCraft is free, with no ads and nothing to buy. Everything in the shop is bought with Glitch Shards you earn in the game.</p></details>
-      <details><summary>Does it need the internet?</summary><p>Only to download it. The game runs offline and doesn't collect or send any data. It only goes online to check this page for updates, which a grown-up can turn off. Playing together only uses your home network.</p></details>
+      <details><summary>Does it need the internet?</summary><p>On Windows, only to download it. The game runs offline and doesn't collect or send any data. It only goes online to check this page for updates, which a grown-up can turn off. Playing together only uses your home network. The tablet and phone version needs internet to load, and saves stay on that device.</p></details>
       <details><summary>How does playing together work?</summary><p>A grown-up turns on <b>Play together</b> in the Parent corner on each computer. One player opens the menu, picks <b>Play together → Host my world</b> and reads out the room code. Friends choose <b>Join a friend</b> on the title screen and type it. It only works between computers on the same home network. If Windows asks whether MayCraft may use the network, choose <b>Allow</b>.</p></details>
-      <details><summary>Where is my progress saved?</summary><p>Progress saves automatically on your PC. Updating or reinstalling keeps your save, so you carry on where you left off.</p></details>
-      <details><summary>How do updates work?</summary><p>When MayCraft opens, it checks this website for a new version. If there is one, the title screen shows what's new with an <b>Update now</b> button. The update is a small download, nothing installs without a click, and your saved game is kept. A grown-up can turn update checks off in the Parent corner, so the game never goes online. Version 1.0 can't update itself, so install the new version from this page once.</p></details>
-      <details><summary>What are the controls?</summary><p><b>WASD</b> to move, <b>mouse</b> to look, <b>left-click</b> to dig or attack, <b>right-click</b> to place blocks or talk, <b>Space</b> to jump, <b>Shift</b> to sprint. <b>F</b> eats food, <b>V</b> switches the camera view. <b>E</b> opens your pack and crafting, <b>J</b> the quest journal, <b>C</b> the Math Codex and <b>Esc</b> the menu.</p></details>
+      <details><summary>Where is my progress saved?</summary><p>Progress saves automatically on your PC. Updating or reinstalling keeps your save, so you carry on where you left off, and older saves continue in Grade 7, right where they were. On a tablet or phone, progress is saved in that device's browser, so clearing the browser's website data erases it.</p></details>
+      <details><summary>How do updates work?</summary><p>When MayCraft opens, it checks this website for a new version. If there is one, the title screen shows what's new with an <b>Update now</b> button. The update is a small download, nothing installs without a click, and your saved game is kept. A grown-up can turn update checks off in the Parent corner, so the game never goes online. Version 1.0 can't update itself, so install the new version from this page once. The tablet and phone version is always the newest one.</p></details>
+      <details><summary>What are the controls?</summary><p><b>WASD</b> to move, <b>mouse</b> to look, <b>left-click</b> to dig or attack, <b>right-click</b> to place blocks or talk, <b>Space</b> to jump, <b>Shift</b> to sprint. <b>F</b> eats food, <b>V</b> switches the camera view. <b>E</b> opens your pack and crafting, <b>J</b> the quest journal, <b>C</b> the Math Codex and <b>Esc</b> the menu.</p><p>On a touch screen: drag your left thumb to walk (all the way out to sprint), drag your right thumb to look, tap to place, talk or open, press and hold to dig, and use the buttons on the right for jump, pack, journal, codex, food and camera.</p></details>
       <details><summary>Will it run on my computer?</summary><p>It needs Windows 10 or 11 (64-bit). Most laptops and desktops from the last several years should run it smoothly.</p></details>
-      <details><summary>Mac or Chromebook?</summary><p>Not yet. Right now MayCraft is Windows only.</p></details>
+      <details><summary>iPad, Android, Mac or Chromebook?</summary><p>There's no Mac or Chromebook app yet. The browser version is made for touch screens like iPads and Android tablets.</p></details>
       <details><summary>How do I uninstall it?</summary><p>Open Windows <b>Settings → Apps</b>, find <b>MayCraft</b> and choose <b>Uninstall</b>. Saved games are kept unless you tick the box to delete them.</p></details>
     </div>
   </div>
@@ -294,7 +351,7 @@ footer p { margin: 4px 0; }
 <section class="cta">
   <div class="wrap">
     <h2>Ready to save Cubeland?</h2>
-    <p class="lead" style="margin:0 auto 28px">Six crystals. Twelve math topics. One very wise owl.</p>
+    <p class="lead" style="margin:0 auto 28px">Thirteen levels. Six crystals in each. One very wise owl.</p>
     <a class="btn dl" href="#">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M6 10l6 6 6-6M4 20h16"/></svg>
       Download for Windows</a>

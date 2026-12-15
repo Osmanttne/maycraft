@@ -67,6 +67,14 @@ export class TouchControls {
     $('hotbar').addEventListener('pointerdown', e => { const s = e.target.closest('.slot'); if (s) { e.preventDefault(); this.g.state.sel = +s.dataset.i; this.g.ui.hud(); } });
     // first tap anywhere: sound needs a gesture, phones go full screen
     addEventListener('pointerdown', () => { initAudio(); goFullscreen(); }, { once: false, capture: true });
+    // Android back button (sent by the app): close what's open, otherwise pause
+    addEventListener('androidback', () => {
+      const g = this.g;
+      if (g.quiz.open) return; // finish or leave the puzzle with its own buttons
+      if (g.ui.isOpen) { if (g.ui.panel !== 'dead') g.ui.close(); return; }
+      if (g.mode === 'play') return g.ui.open('pause');
+      if (!$('newGame').hidden) $('btnNewBack').click();
+    });
     // stop the page from scrolling, zooming or showing the long-press menu
     document.addEventListener('contextmenu', e => e.preventDefault());
     document.addEventListener('gesturestart', e => e.preventDefault());
