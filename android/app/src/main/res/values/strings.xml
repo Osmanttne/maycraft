@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">MayCraft</string>
+    <string name="title_activity_main">MayCraft</string>
+    <string name="package_name">io.github.osmanttne.maycraft</string>
+    <string name="custom_url_scheme">io.github.osmanttne.maycraft</string>
+</resources>

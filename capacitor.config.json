@@ -1,0 +1,7 @@
+{
+  "appId": "io.github.osmanttne.maycraft",
+  "appName": "MayCraft",
+  "webDir": "www",
+  "backgroundColor": "#0b1022",
+  "android": { "allowMixedContent": false, "captureInput": false, "webContentsDebuggingEnabled": false }
+}
