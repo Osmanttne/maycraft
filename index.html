@@ -135,7 +135,6 @@ footer p { margin: 4px 0; }
 <header class="hero" id="top">
   <canvas id="bg" aria-hidden="true"></canvas>
   <div class="inner wrap">
-    <span class="pill">Version 1.1 is here</span>
     <img class="logo" src="img/logo.png" alt="MayCraft logo">
     <h1><span class="a">MAY</span><span class="b">CRAFT</span></h1>
     <p class="tag">A block-building adventure where <em>pre-algebra is your superpower</em>.</p>
@@ -226,12 +225,12 @@ footer p { margin: 4px 0; }
     <h2>A full pre-algebra course, hidden in an adventure</h2>
     <p class="lead">Each chapter focuses on a few topics and ends with a boss. Win all six Number Crystals to save Cubeland.</p>
     <div class="chapters">
-      <div class="ch" style="color:#ff7a59"><div class="gem"></div><div><small>Chapter 1</small><h3>Below Zero</h3><p>Adding &amp; subtracting negative numbers</p></div></div>
-      <div class="ch" style="color:#ffd166"><div class="gem"></div><div><small>Chapter 2</small><h3>Power Up</h3><p>Exponents, place value &amp; powers of 10</p></div></div>
-      <div class="ch" style="color:#7ee36b"><div class="gem"></div><div><small>Chapter 3</small><h3>Order in the Caves</h3><p>Multiplying &amp; dividing negatives, order of operations</p></div></div>
-      <div class="ch" style="color:#5fd4ff"><div class="gem"></div><div><small>Chapter 4</small><h3>The Unknown</h3><p>Solving for x, distributive property, like terms</p></div></div>
-      <div class="ch" style="color:#c58bff"><div class="gem"></div><div><small>Chapter 5</small><h3>Roots &amp; Right Triangles</h3><p>Absolute value, square roots, the Pythagorean theorem</p></div></div>
-      <div class="ch" style="color:#ff8ad8"><div class="gem"></div><div><small>Chapter 6</small><h3>Measure the Realm</h3><p>Unit multipliers and a mixed final review</p></div></div>
+      <div class="ch" style="color:#ff7a59"><div><small>Chapter 1</small><h3>Below Zero</h3><p>Adding &amp; subtracting negative numbers</p></div></div>
+      <div class="ch" style="color:#ffd166"><div><small>Chapter 2</small><h3>Power Up</h3><p>Exponents, place value &amp; powers of 10</p></div></div>
+      <div class="ch" style="color:#7ee36b"><div><small>Chapter 3</small><h3>Order in the Caves</h3><p>Multiplying &amp; dividing negatives, order of operations</p></div></div>
+      <div class="ch" style="color:#5fd4ff"><div><small>Chapter 4</small><h3>The Unknown</h3><p>Solving for x, distributive property, like terms</p></div></div>
+      <div class="ch" style="color:#c58bff"><div><small>Chapter 5</small><h3>Roots &amp; Right Triangles</h3><p>Absolute value, square roots, the Pythagorean theorem</p></div></div>
+      <div class="ch" style="color:#ff8ad8"><div><small>Chapter 6</small><h3>Measure the Realm</h3><p>Unit multipliers and a mixed final review</p></div></div>
     </div>
   </div>
 </section>
@@ -258,21 +257,6 @@ footer p { margin: 4px 0; }
   </div>
 </section>
 
-<section class="alt center">
-  <div class="wrap">
-    <p class="kicker">Screenshots</p>
-    <h2>Take a look around</h2>
-    
-    <div class="gallery">
-      <img src="img/hoot.jpg" alt="Professor Hoot">
-      <img src="img/crystals.jpg" alt="Number Crystals at night">
-      <img src="img/cave.jpg" alt="Exploring a cave">
-      <img src="img/codex.jpg" alt="Math Codex">
-      <img src="img/selfie.jpg" alt="An explorer seen from the front in third-person view">
-      <img src="img/room.jpg" alt="Room code for playing together">
-    </div>
-  </div>
-</section>
 
 <section class="center" id="install">
   <div class="wrap">
@@ -351,7 +335,7 @@ footer p { margin: 4px 0; }
 
   // fade sections in as they scroll into view
   const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' });
-  document.querySelectorAll('section h2, .row, .chapters, .gallery, .steps, .faq').forEach(el => { el.classList.add('reveal'); io.observe(el); });
+  document.querySelectorAll('section h2, .row, .chapters, .steps, .faq').forEach(el => { el.classList.add('reveal'); io.observe(el); });
 </script>
 <script type="module">
   // the live world behind the title (falls back to a screenshot if WebGL isn't available)
