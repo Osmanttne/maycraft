@@ -26,17 +26,6 @@ a { color: var(--cyan); }
 h1, h2, h3, .btn, .brand { font-family: 'Fredoka', 'Segoe UI', sans-serif; }
 .wrap { width: min(1120px, 92vw); margin: 0 auto; }
 
-/* nav */
-nav { position: sticky; top: 0; z-index: 10; backdrop-filter: blur(10px); background: rgba(7, 13, 36, .78); border-bottom: 1px solid rgba(95, 212, 255, .12); }
-nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 64px; }
-.brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 22px; color: var(--text); text-decoration: none; }
-.brand img { width: 38px; height: 38px; border-radius: 10px; }
-.brand b { color: var(--green); font-weight: 700; } .brand span { color: var(--cyan); }
-nav .links { display: flex; gap: 26px; align-items: center; }
-nav .links a { color: var(--muted); text-decoration: none; font-weight: 700; font-size: 16px; }
-nav .links a:hover { color: var(--text); }
-nav .links .btn { padding: 8px 18px; font-size: 16px; color: #06220c; }
-@media (max-width: 760px) { nav .links a:not(.btn) { display: none; } }
 
 /* buttons */
 .btn { display: inline-flex; align-items: center; gap: 10px; border: 0; cursor: pointer; text-decoration: none; font-weight: 700; color: #06220c;
@@ -48,25 +37,35 @@ nav .links .btn { padding: 8px 18px; font-size: 16px; color: #06220c; }
 .btn.ghost { background: transparent; color: var(--text); box-shadow: inset 0 0 0 2px var(--line); }
 .btn.ghost:hover { box-shadow: inset 0 0 0 2px var(--cyan); }
 
-/* hero */
-.hero { position: relative; overflow: hidden; padding: 70px 0 90px; text-align: center;
-  background: radial-gradient(ellipse 70% 60% at 50% 30%, rgba(40, 110, 255, .28), transparent 70%), linear-gradient(180deg, var(--bg2), var(--bg)); }
-.hero::before { content: ''; position: absolute; inset: 0; background: url(img/title.jpg) center/cover; opacity: .16; filter: blur(2px); }
-.hero > * { position: relative; }
-.hero .logo { width: min(250px, 55vw); margin: 0 auto 6px; border-radius: 24%; filter: drop-shadow(0 0 40px rgba(80, 170, 255, .6)); animation: float 4s ease-in-out infinite; }
-@keyframes float { 50% { transform: translateY(-10px) rotate(-1.5deg); } }
-.hero h1 { margin: 0; font-size: clamp(52px, 9vw, 104px); line-height: 1; letter-spacing: .01em; text-shadow: 0 6px 0 rgba(0, 0, 0, .45); }
-.hero h1 .a { color: var(--green); -webkit-text-stroke: 5px #1d4d17; paint-order: stroke fill; }
-.hero h1 .b { color: var(--cyan); -webkit-text-stroke: 5px #0d3a6b; paint-order: stroke fill; }
-.hero .tag { font-size: clamp(19px, 2.4vw, 25px); color: var(--text); max-width: 720px; margin: 16px auto 30px; }
-.hero .tag em { font-style: normal; color: var(--gold); font-weight: 800; }
-.hero .meta { margin-top: 18px; color: var(--muted); font-size: 15px; }
+/* hero: the game's world, live */
+.hero { position: relative; min-height: clamp(640px, 100vh, 1100px); min-height: clamp(640px, 100svh, 1100px); display: grid; place-items: center; text-align: center; overflow: hidden; padding: 60px 0 110px;
+  background: #3d5f86 url(img/academy.jpg) center/cover; }
+.hero canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; opacity: 0; transition: opacity 1.6s ease; }
+.hero.live canvas { opacity: 1; }
+.hero::after { content: ''; position: absolute; inset: 0; pointer-events: none;
+  background: radial-gradient(ellipse 60% 55% at 50% 46%, rgba(7, 13, 36, .42), transparent 75%), linear-gradient(180deg, rgba(7, 13, 36, .35) 0%, transparent 28%, transparent 62%, var(--bg) 100%); }
+.hero .inner { position: relative; z-index: 1; animation: rise 1s ease both; }
+@keyframes rise { from { opacity: 0; transform: translateY(18px); } }
+.hero .logo { width: min(150px, 34vw); margin: 0 auto 8px; border-radius: 24%; filter: drop-shadow(0 12px 30px rgba(0, 0, 0, .45)); animation: float 5s ease-in-out infinite; }
+@keyframes float { 50% { transform: translateY(-8px); } }
+.hero h1 { margin: 0; font-size: clamp(60px, 11vw, 128px); line-height: .95; letter-spacing: .01em; text-shadow: 0 8px 0 rgba(0, 0, 0, .35), 0 20px 50px rgba(0, 0, 0, .4); }
+.hero h1 .a { color: var(--green); -webkit-text-stroke: 6px #1d4d17; paint-order: stroke fill; }
+.hero h1 .b { color: var(--cyan); -webkit-text-stroke: 6px #0d3a6b; paint-order: stroke fill; }
+.hero .tag { font-size: clamp(19px, 2.3vw, 24px); font-weight: 700; max-width: 760px; margin: 18px auto 32px; text-shadow: 0 2px 14px rgba(0, 0, 0, .7); }
+.hero .tag em { font-style: normal; color: var(--gold); }
+.hero .meta { margin-top: 20px; color: #dfe7ff; font-size: 15px; font-weight: 700; text-shadow: 0 1px 8px rgba(0, 0, 0, .8); }
 .hero .meta span + span::before { content: '·'; margin: 0 10px; opacity: .6; }
-.hero .shot { margin: 56px auto 0; width: min(980px, 100%); border-radius: 18px; border: 2px solid rgba(95, 212, 255, .3);
-  box-shadow: 0 30px 80px rgba(0, 0, 0, .6), 0 0 60px rgba(60, 140, 255, .2); }
+.pill { display: inline-block; margin-bottom: 26px; padding: 6px 14px; border-radius: 99px; font-size: 14px; font-weight: 800; letter-spacing: .04em;
+  background: rgba(7, 13, 36, .55); border: 1px solid rgba(255, 209, 102, .5); color: var(--gold); backdrop-filter: blur(6px); }
+.scroll { position: absolute; z-index: 1; bottom: 26px; left: 50%; width: 26px; height: 42px; margin-left: -13px; border: 2px solid rgba(255, 255, 255, .55); border-radius: 14px; }
+.scroll::after { content: ''; position: absolute; left: 50%; top: 8px; width: 4px; height: 8px; margin-left: -2px; border-radius: 2px; background: #fff; animation: wheel 1.8s ease-in-out infinite; }
+@keyframes wheel { 60% { transform: translateY(12px); opacity: 0; } 100% { opacity: 0; } }
+.reveal { opacity: 0; transform: translateY(26px); transition: opacity .8s ease, transform .8s ease; }
+.reveal.in { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) { .reveal { opacity: 1; transform: none; } .hero .logo, .scroll::after { animation: none; } }
 
 /* sections */
-section { padding: 84px 0; }
+section { padding: 110px 0; }
 section.alt { background: var(--bg2); }
 .kicker { color: var(--cyan); font-weight: 800; text-transform: uppercase; letter-spacing: .14em; font-size: 14px; margin: 0 0 8px; }
 h2 { font-size: clamp(32px, 4.6vw, 48px); line-height: 1.1; margin: 0 0 14px; }
@@ -74,10 +73,11 @@ h2 { font-size: clamp(32px, 4.6vw, 48px); line-height: 1.1; margin: 0 0 14px; }
 .center { text-align: center; } .center .lead { margin-left: auto; margin-right: auto; }
 
 /* feature rows */
-.row { display: grid; grid-template-columns: 1fr 1.25fr; gap: 54px; align-items: center; margin-top: 70px; }
+.row { display: grid; grid-template-columns: 1fr 1.3fr; gap: 64px; align-items: center; margin-top: 96px; }
 .row:first-of-type { margin-top: 0; }
 .row.flip > :first-child { order: 2; }
-.row img { border-radius: 16px; border: 2px solid var(--line); box-shadow: 0 20px 50px rgba(0, 0, 0, .45); }
+.row img { border-radius: 18px; box-shadow: 0 0 0 1px rgba(95, 212, 255, .16), 0 30px 60px rgba(0, 0, 0, .5); cursor: zoom-in; }
+.sub { margin-top: 140px; padding-top: 70px; border-top: 1px solid var(--line); }
 .row h3 { font-size: 32px; margin: 0 0 10px; line-height: 1.15; }
 .row p { color: var(--muted); margin: 0 0 12px; }
 .row ul { margin: 12px 0 0; padding: 0; list-style: none; }
@@ -85,12 +85,6 @@ h2 { font-size: clamp(32px, 4.6vw, 48px); line-height: 1.1; margin: 0 0 14px; }
 .row li::before { content: ''; position: absolute; left: 4px; top: 9px; width: 12px; height: 12px; background: var(--green); border-radius: 3px; transform: rotate(45deg); box-shadow: 0 0 12px rgba(126, 227, 107, .6); }
 @media (max-width: 860px) { .row { grid-template-columns: 1fr; gap: 26px; } .row.flip > :first-child { order: 0; } }
 
-/* cards */
-.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 18px; }
-.card { background: var(--panel); border: 1px solid var(--line); border-radius: 18px; padding: 24px; }
-.card .ic { width: 52px; height: 52px; border-radius: 14px; display: grid; place-items: center; font-size: 28px; margin-bottom: 12px; }
-.card h3 { margin: 0 0 6px; font-size: 22px; }
-.card p { margin: 0; color: var(--muted); font-size: 16px; }
 
 /* chapters */
 .chapters { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; text-align: left; }
@@ -129,7 +123,7 @@ details[open] summary::after { content: '−'; }
 details p { margin: 0 0 18px; color: var(--muted); }
 
 /* cta + footer */
-.cta { text-align: center; padding: 90px 0; background: radial-gradient(ellipse 60% 70% at 50% 50%, rgba(63, 194, 90, .18), transparent 70%), var(--bg2); }
+.cta { text-align: center; padding: 120px 0; background: radial-gradient(ellipse 60% 70% at 50% 50%, rgba(63, 194, 90, .18), transparent 70%), var(--bg2); }
 .cta img { width: 120px; margin: 0 auto 14px; border-radius: 24%; filter: drop-shadow(0 0 30px rgba(80, 170, 255, .5)); }
 footer { padding: 34px 0; color: var(--muted); font-size: 14px; text-align: center; border-top: 1px solid var(--line); }
 footer p { margin: 4px 0; }
@@ -137,29 +131,21 @@ footer p { margin: 4px 0; }
 </head>
 <body>
 
-<nav>
-  <div class="wrap">
-    <a class="brand" href="#top"><img src="img/logo.png" alt=""><span><b>May</b>Craft</span></a>
-    <div class="links">
-      <a href="#features">Features</a>
-      <a href="#chapters">Chapters</a>
-      <a href="#parents">Parents</a>
-      <a href="#install">Install</a>
-      <a class="btn dl" href="#">Download</a>
-    </div>
-  </div>
-</nav>
 
 <header class="hero" id="top">
-  <img class="logo" src="img/logo.png" alt="MayCraft logo">
-  <h1><span class="a">MAY</span><span class="b">CRAFT</span></h1>
-  <p class="tag">A 3D block-building adventure where <em>pre-algebra is your superpower</em>. Mine, build, beat bosses and save Cubeland, one solved problem at a time.</p>
-  <a class="btn dl" href="#">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M6 10l6 6 6-6M4 20h16"/></svg>
-    Download for Windows
-  </a>
-  <div class="meta"><span>New: version 1.1</span><span>Free</span><span>Windows 10 &amp; 11 (64-bit)</span><span>Plays offline</span><span>No ads</span></div>
-  <img class="shot" src="img/academy.jpg" alt="The Academy and the Number Crystal pedestals in MayCraft">
+  <canvas id="bg" aria-hidden="true"></canvas>
+  <div class="inner wrap">
+    <span class="pill">Version 1.1 is here</span>
+    <img class="logo" src="img/logo.png" alt="MayCraft logo">
+    <h1><span class="a">MAY</span><span class="b">CRAFT</span></h1>
+    <p class="tag">A block-building adventure where <em>pre-algebra is your superpower</em>.</p>
+    <a class="btn dl" href="#">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M6 10l6 6 6-6M4 20h16"/></svg>
+      Download for Windows
+    </a>
+    <div class="meta"><span>Free</span><span>Windows 10 &amp; 11</span><span>Plays offline</span><span>No ads</span></div>
+  </div>
+  <a class="scroll" href="#features" aria-label="Scroll down"></a>
 </header>
 
 <section id="features">
@@ -172,7 +158,6 @@ footer p { margin: 4px 0; }
       <div>
         <h3>Mine ore by solving problems</h3>
         <p>Copper, iron, gold and rare Prismite only break loose when you crack the problem inside. Better ore means tougher problems and bigger rewards.</p>
-        <ul><li>Type the answer or use the ± key for negatives</li><li>Hints and mini-lessons are one click away</li><li>Streaks earn bonus XP</li></ul>
       </div>
       <img src="img/quiz.jpg" alt="Solving a negative numbers problem to mine copper ore">
     </div>
@@ -188,27 +173,20 @@ footer p { margin: 4px 0; }
     <div class="row">
       <div>
         <h3>Quests, bosses &amp; a wise old owl</h3>
-        <p>Professor Hoot guides you through six story chapters. Chop wood, build a shelter, explore caves, open Puzzle Vaults, zap Glitchlings and face a boss at the end of every chapter in a quiz battle.</p>
+        <p>Professor Hoot guides you through six story chapters. Explore caves, open Puzzle Vaults, zap Glitchlings and face a boss at the end of every chapter in a quiz battle.</p>
+        <p>Shards you earn buy pets that follow you around, extra hearts and rainbow blocks for building.</p>
       </div>
       <img src="img/boss.jpg" alt="Boss battle against Gremlin Glitch">
     </div>
 
-    <div class="row flip">
-      <div>
-        <h3>Earn shards, adopt pets</h3>
-        <p>Glitch Shards from quests and vaults buy pets that follow you everywhere and cheer when you get answers right, plus extra hearts, brighter headlamps and rainbow blocks for building.</p>
-      </div>
-      <img src="img/shop.jpg" alt="Hoot's Shard Shop with pets and upgrades">
-    </div>
-
-    <p class="kicker" style="margin-top:90px">New in version 1.1</p>
-    <h2>Make it yours, and keep your explorer fed</h2>
+    <div class="sub">
+    <p class="kicker">New in version 1.1</p>
+    <h2>Make it yours, and play together</h2>
 
     <div class="row">
       <div>
         <h3>Create your own explorer</h3>
         <p>Pick skin, hair, eyes, face, glasses, shirt, pants and shoes, then top it off with a hat or something on your back. Hero capes, wizard hats, fairy wings and a gold crown unlock as your Math Rank goes up.</p>
-        <ul><li>Press <kbd>V</kbd> to see yourself from behind or the front</li><li>Change your look any time from the pause menu</li></ul>
       </div>
       <img src="img/avatar.jpg" alt="The avatar creator with hair, eye and clothing options">
     </div>
@@ -217,7 +195,6 @@ footer p { margin: 4px 0; }
       <div>
         <h3>A food bar that matters</h3>
         <p>Exploring makes you hungry. Hearts only heal when you've eaten, so pack snacks before a deep cave trip. Pick berries, find apples in tree leaves, grow carrots, and cook Berry Pie or Carrot Stew.</p>
-        <ul><li>Right-click with food or press <kbd>F</kbd> to eat</li><li>Grown-ups can make hunger gentler or turn it off</li></ul>
       </div>
       <img src="img/food.jpg" alt="The pack screen with food and the food bar">
     </div>
@@ -239,11 +216,6 @@ footer p { margin: 4px 0; }
       <img src="img/farm.jpg" alt="A house with a door and ladder next to a carrot patch">
     </div>
 
-    <div class="cards" style="margin-top:70px">
-      <div class="card"><div class="ic" style="background:rgba(126,227,107,.15)">⛏️</div><h3>Build anything</h3><p>A big island with mountains, deserts, snow and deep caves. Dig, place blocks and craft new ones.</p></div>
-      <div class="card"><div class="ic" style="background:rgba(95,212,255,.15)">📖</div><h3>Math Codex</h3><p>Every lesson in one place, with worked examples and practice rounds for bonus XP.</p></div>
-      <div class="card"><div class="ic" style="background:rgba(255,209,102,.15)">🌙</div><h3>Day &amp; night</h3><p>Glitchlings come out after dark. Bring torches, or answer fast!</p></div>
-      <div class="card"><div class="ic" style="background:rgba(197,139,255,.15)">🎯</div><h3>Adapts to the player</h3><p>Topics you miss come up more often, and earlier chapters come back as review.</p></div>
     </div>
   </div>
 </section>
@@ -290,20 +262,14 @@ footer p { margin: 4px 0; }
   <div class="wrap">
     <p class="kicker">Screenshots</p>
     <h2>Take a look around</h2>
-    <p class="lead">Click any picture to see it bigger.</p>
+    
     <div class="gallery">
-      <img src="img/title.jpg" alt="Title screen">
       <img src="img/hoot.jpg" alt="Professor Hoot">
-      <img src="img/codex.jpg" alt="Math Codex">
       <img src="img/crystals.jpg" alt="Number Crystals at night">
       <img src="img/cave.jpg" alt="Exploring a cave">
-      <img src="img/boss.jpg" alt="Boss battle">
+      <img src="img/codex.jpg" alt="Math Codex">
       <img src="img/selfie.jpg" alt="An explorer seen from the front in third-person view">
-      <img src="img/farm.jpg" alt="Carrots growing next to a little house">
-      <img src="img/avatar.jpg" alt="Avatar creator">
-      <img src="img/together.jpg" alt="Playing together">
       <img src="img/room.jpg" alt="Room code for playing together">
-      <img src="img/safety.jpg" alt="Parent safety settings for playing together">
     </div>
   </div>
 </section>
@@ -320,9 +286,6 @@ footer p { margin: 4px 0; }
       <div class="step"><h3>Play!</h3><p>The game starts right away. Press <kbd>F11</kbd> for full screen.</p></div>
     </div>
     <div class="note"><b>Seeing "Windows protected your PC"?</b> Windows shows this for new games from small developers that haven't paid for a code-signing certificate. Click <b>More info</b>, then <b>Run anyway</b>.</div>
-    <p style="margin-top:40px"><a class="btn dl" href="#">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M6 10l6 6 6-6M4 20h16"/></svg>
-      Download for Windows</a></p>
   </div>
 </section>
 
@@ -345,7 +308,6 @@ footer p { margin: 4px 0; }
 
 <section class="cta">
   <div class="wrap">
-    <img src="img/logo.png" alt="">
     <h2>Ready to save Cubeland?</h2>
     <p class="lead" style="margin:0 auto 28px">Six crystals. Twelve math topics. One very wise owl.</p>
     <a class="btn dl" href="#">
@@ -386,6 +348,16 @@ footer p { margin: 4px 0; }
   document.querySelectorAll('.gallery img, .row img').forEach(img => img.addEventListener('click', () => { lbImg.src = img.src; lbImg.alt = img.alt; lb.classList.add('on'); }));
   lb.addEventListener('click', () => lb.classList.remove('on'));
   addEventListener('keydown', e => { if (e.key === 'Escape') lb.classList.remove('on'); });
+
+  // fade sections in as they scroll into view
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' });
+  document.querySelectorAll('section h2, .row, .chapters, .gallery, .steps, .faq').forEach(el => { el.classList.add('reveal'); io.observe(el); });
+</script>
+<script type="module">
+  // the live world behind the title (falls back to a screenshot if WebGL isn't available)
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    import('./world/bg.js').then(m => m.start(document.getElementById('bg'), () => document.getElementById('top').classList.add('live'))).catch(e => console.warn('background', e));
+  }
 </script>
 </body>
 </html>
