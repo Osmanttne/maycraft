@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0b1022">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="apple-touch-icon" href="icon.png">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self' app:; img-src 'self' data: blob: app:; style-src 'self' 'unsafe-inline' app:; script-src 'self' app: 'sha256-6EmSodU9BvfICRJEqHXfU1TesgxTJv+7C8vSBnA5sLY='; font-src 'self' app:;">
+<title>MayCraft</title>
+<link rel="stylesheet" href="style.css">
+<script type="importmap">{ "imports": { "three": "./lib/three.module.js" } }</script>
+</head>
+<body>
+<canvas id="c"></canvas>
+
+<!-- ============ HUD ============ -->
+<div id="hud" hidden>
+  <div id="crosshair"><i></i><i></i></div>
+  <div id="vignette"></div>
+  <div id="underwater"></div>
+  <div id="tl" class="glass">
+    <div class="rankline"><span class="rankbadge" id="rankNum">1</span><div><div id="rankTitle" class="px">Pebble Picker</div><div class="xpbar"><i id="xpFill"></i></div></div></div>
+    <div id="oreRow"></div>
+  </div>
+  <div id="mission" class="glass">
+    <div class="mhead"><span id="mChapter" class="px"></span><span id="mCompass"><b id="mArrow">➤</b><span id="mDist"></span></span></div>
+    <div id="mTitle" class="px"></div>
+    <div id="mText"></div>
+    <div class="mbar"><i id="mFill"></i><span id="mCount"></span></div>
+  </div>
+  <div id="bossbar" hidden><div class="px" id="bossName"></div><div class="bbar"><i id="bossFill"></i></div></div>
+  <div id="hint" class="px"></div>
+  <div id="streakBadge" class="px" hidden></div>
+  <div id="bottom">
+    <div id="bars"><div id="hearts"></div><div id="food"></div></div>
+    <div id="hotbar"></div>
+    <div id="keysHelp" class="px">E pack · F eat · V view · J journal · C codex · Esc menu</div>
+  </div>
+  <div id="depth" class="px"></div>
+  <div id="toasts"></div>
+</div>
+
+<!-- ============ Title ============ -->
+<div id="title" class="screen">
+  <div class="titlebox">
+    <img class="logoImg" src="logo.png" alt="">
+    <h1 class="logo"><span>MAY</span><span>CRAFT</span></h1>
+    <div class="tagline px">A Math Quest Adventure</div>
+    <div id="titleButtons" class="col">
+      <button id="btnContinue" class="big go" hidden>Continue adventure</button>
+      <button id="btnNew" class="big">New adventure</button>
+      <button id="btnJoinT" hidden>Join a friend 👫</button>
+      <button id="btnParentT">Parent corner</button>
+      <button id="btnSettingsT">Settings</button>
+      <button id="btnQuit">Quit</button>
+    </div>
+    <div id="newGame" class="col" hidden>
+      <label class="px" for="heroName">What's your explorer name?</label>
+      <input id="heroName" maxlength="16" placeholder="Explorer" autocomplete="off">
+      <label class="px">Pick your math level</label>
+      <div id="coursePick" class="coursegrid"></div>
+      <div id="newWarn" class="warn" hidden>Starting a new adventure will replace your saved world.</div>
+      <div class="row"><button id="btnNewGo" class="big go">Start!</button><button id="btnNewBack">Back</button></div>
+    </div>
+  </div>
+  <div class="credits px">Press F11 for full screen</div>
+  <div id="verTag" class="px"></div>
+  <div id="updateCard" hidden>
+    <b id="updTitle">A new version of MayCraft is ready!</b>
+    <ul id="updNotes"></ul>
+    <div class="updbar" hidden><i id="updFill"></i></div>
+    <div class="row" id="updBtns"><button class="go" id="btnUpdate">Update now</button><button id="btnUpdLater">Later</button></div>
+    <div id="updMsg"></div>
+  </div>
+</div>
+
+<!-- ============ Loading ============ -->
+<div id="loading" class="screen" hidden>
+  <div class="titlebox">
+    <h2 class="px">Building your island…</h2>
+    <div class="loadbar"><i id="loadFill"></i></div>
+    <p id="loadTip" class="tip"></p>
+  </div>
+</div>
+
+<!-- ============ Generic panel overlay ============ -->
+<div id="overlay" class="screen dim" hidden>
+  <div id="panel" class="panel"></div>
+</div>
+
+<!-- ============ Quiz ============ -->
+<div id="quiz" class="screen dim" hidden>
+  <div class="panel quizpanel" id="quizPanel">
+    <div class="qhead">
+      <img id="qIcon" alt="">
+      <div class="qtitles"><div id="qTitle" class="px"></div><div id="qSub"></div></div>
+      <div id="qPips"></div>
+    </div>
+    <div id="qBoss" hidden><div class="bossline"><span id="qBossName" class="px"></span><span id="qBossHp" class="px"></span></div><div class="bbar"><i id="qBossFill"></i></div><div id="qLives"></div></div>
+    <div id="qTopic"></div>
+    <div id="qQuestion"></div>
+    <div id="qInputRow"><input id="qInput" autocomplete="off" spellcheck="false" placeholder="Type your answer"><button id="qNeg" title="Add a minus sign">±</button><button id="qSubmit" class="go">Check ✔</button></div>
+    <div id="qChoices" hidden></div>
+    <div id="qFeedback"></div>
+    <div class="row qbtns"><button id="qHint">💡 Hint</button><button id="qLearn">📖 Lesson</button><span class="grow"></span><button id="qNext" class="go" hidden>Next ➜</button><button id="qLeave">Leave</button></div>
+  </div>
+</div>
+
+<!-- ============ Misc ============ -->
+<div id="sleepFade" hidden><div class="px">Zzz…</div></div>
+<div id="clickToPlay" class="screen" hidden><div class="ctp px">Click to play</div></div>
+<div id="banner" hidden><div class="bannerin"><div id="bannerTop" class="px"></div><div id="bannerBig" class="px"></div><div id="bannerSub"></div></div></div>
+
+<script type="module" src="js/game.js"></script>
+</body>
+</html>
