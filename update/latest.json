@@ -1,0 +1,14 @@
+{
+ "version": "1.1.0",
+ "file": "maycraft-1.1.0.asar",
+ "sha256": "b084a809a6bcbb62b79a5d2a8a2e4cb5879dba765fd4203d0af99f06eff60e23",
+ "size": 2041484,
+ "electron": "33.2.1",
+ "notes": [
+  "Food bar, berries, apples and farming",
+  "Doors, beds and ladders",
+  "Create your own avatar",
+  "Play together on the same home Wi-Fi",
+  "Setup wizard and in-game updates"
+ ]
+}
