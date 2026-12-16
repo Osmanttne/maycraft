@@ -6,7 +6,7 @@ const q = new URLSearchParams(location.search);
 export const WEB = !window.api;
 export const APP = !!window.Capacitor; // inside the Android/iOS app (the app itself handles full screen)
 export const TOUCH = q.has('touch') || (q.get('touch') !== '0' && (matchMedia('(pointer: coarse)').matches || navigator.maxTouchPoints > 1) && !matchMedia('(pointer: fine)').matches);
-export const VERSION = '1.2.0';
+export const VERSION = '1.2.1';
 
 if (TOUCH) document.documentElement.classList.add('touch');
 if (WEB) document.documentElement.classList.add('web');
