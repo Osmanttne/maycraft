@@ -117,7 +117,7 @@ export class Multiplayer {
       if (!f) return { ok: false, error: "Couldn't find that room. Check the code and that both computers are on the same Wi-Fi. You can also type the address shown on the host's screen." };
     }
     status(`Found ${cleanName(f.name)}'s world. Connecting…`);
-    if (!await this.api.join(f.host, f.port)) return { ok: false, error: "Couldn't connect. The host's computer may need to allow MayCraft through Windows Firewall." };
+    if (!await this.api.join(f.host, f.port)) return { ok: false, error: "Couldn't connect. The host's computer may need to allow MayQuest through Windows Firewall." };
     this.role = 'joining';
     this.api.send(0, { t: 'hello', v: MP_VERSION, name: s.name, avatar: s.avatar });
     status(`Asking ${cleanName(f.name)} to let you in…`);
@@ -172,7 +172,7 @@ export class Multiplayer {
     }
     if (kind !== 'msg' || !m) return;
     if (this.role === 'joining') {
-      if (m.t === 'deny') this.joinRes?.({ ok: false, error: m.reason === 'version' ? 'You and the host have different versions of MayCraft. Both of you need the newest version.' : 'The host said not this time.' });
+      if (m.t === 'deny') this.joinRes?.({ ok: false, error: m.reason === 'version' ? 'You and the host have different versions of MayQuest. Both of you need the newest version.' : 'The host said not this time.' });
       else if (m.t === 'welcome') { this.myId = m.id; this.hostName = cleanName(m.hostName); this.backlog = []; this.joinRes?.({ ok: true, data: m }); }
       else if (this.backlog) this.backlog.push(m);
       return;
