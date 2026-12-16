@@ -1,6 +1,6 @@
 {
-  "appId": "io.github.osmanttne.maycraft",
-  "appName": "MayCraft",
+  "appId": "io.github.osmanttne.mayquest",
+  "appName": "MayQuest",
   "webDir": "www",
   "backgroundColor": "#0b1022",
   "android": {

@@ -1,4 +1,4 @@
-package io.github.osmanttne.maycraft;
+package io.github.osmanttne.mayquest;
 
 import android.os.Bundle;
 import android.view.WindowManager;

@@ -1,8 +1,8 @@
 {
-  "name": "maycraft-android",
+  "name": "mayquest-app",
   "version": "1.2.0",
   "private": true,
-  "description": "MayCraft Android and iOS apps: wrap the game from ~/blockwise-mobile (branch mobile) with Capacitor",
+  "description": "MayQuest Android and iOS apps: wrap the game from ~/blockwise-mobile (branch mobile) with Capacitor",
   "scripts": {
     "sync-web": "bash scripts/sync-web.sh",
     "build": "bash scripts/build.sh"
