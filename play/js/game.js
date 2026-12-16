@@ -1,4 +1,4 @@
-// MayCraft — main game
+// MayQuest — main game
 import { TOUCH, WEB, touchText } from './platform.js'; // first: sets up window.api outside the desktop app
 import * as THREE from 'three';
 import { $, clamp, lerp, bus, esc } from './util.js';
@@ -359,9 +359,9 @@ class Game {
     const r = await u.check();
     if (r && r.available) {
       this.update = r;
-      $('updTitle').textContent = `MayCraft ${r.version} is ready!`;
+      $('updTitle').textContent = `MayQuest ${r.version} is ready!`;
       $('updNotes').innerHTML = (r.notes || []).slice(0, 5).map(n => `<li>${esc(n)}</li>`).join('');
-      $('updMsg').textContent = r.reinstall ? 'This update is bigger than usual. Download it again from the MayCraft website.' : (r.size ? `About ${Math.max(1, Math.round(r.size / 1e6))} MB. Your saved game is kept.` : 'Your saved game is kept.');
+      $('updMsg').textContent = r.reinstall ? 'This update is bigger than usual. Download it again from the MayQuest website.' : (r.size ? `About ${Math.max(1, Math.round(r.size / 1e6))} MB. Your saved game is kept.` : 'Your saved game is kept.');
       $('btnUpdate').hidden = !!r.reinstall;
       if (this.mode === 'title') $('updateCard').hidden = false;
     }
@@ -375,7 +375,7 @@ class Game {
     u.onProgress(p => { $('updFill').style.width = (p * 100) + '%'; });
     const r = await u.install();
     if (!r.ok) { $('updMsg').textContent = "Couldn't update: " + r.error; $('btnUpdate').disabled = $('btnUpdLater').disabled = false; bar.hidden = true; return r; }
-    $('updMsg').textContent = 'Restarting MayCraft…';
+    $('updMsg').textContent = 'Restarting MayQuest…';
     if (this.state && this.mode === 'play') await this.save();
     await new Promise(res => setTimeout(res, 600));
     if (AUTOTEST) window.api?.log('update installed, restarting');

@@ -1,4 +1,4 @@
-// Where is MayCraft running? Desktop (Electron, window.api from preload.js) or a phone/tablet/browser.
+// Where is MayQuest running? Desktop (Electron, window.api from preload.js) or a phone/tablet/browser.
 // Outside Electron this provides a stand-in window.api that saves to IndexedDB, so the rest of the
 // game works unchanged in a mobile browser and in the Android/iOS app wrapper.
 const q = new URLSearchParams(location.search);

@@ -1,10 +1,11 @@
 {
- "version": "1.2.0",
- "file": "maycraft-1.2.0.asar",
- "sha256": "e2a8f789a43ae30c82e339ab9d375615aa035001584a93769ad2d3c20f8078c3",
- "size": 2219285,
+ "version": "1.2.1",
+ "file": "maycraft-1.2.1.asar",
+ "sha256": "d83801c89274e3f781e275651b31e8dd0e88576bed90bed8268fc5083479b8ff",
+ "size": 2219468,
  "electron": "33.2.1",
  "notes": [
+  "MayCraft has a new name: MayQuest! Your saves, rank and pack are all still here",
   "Pick your math level: 13 levels from Kindergarten to Calculus",
   "Each level has its own story chapters, lessons and puzzles",
   "The island heals as you play: every crystal brings back color, a light beam and sparkles",

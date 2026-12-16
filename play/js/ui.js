@@ -329,7 +329,7 @@ export class UI {
     const cb = this.arg && this.arg.onDone; this.arg = null; if (cb) cb();
   }
   newsHTML() {
-    return `<h2>What's new in MayCraft</h2>
+    return `<h2>What's new in MayQuest</h2>
     <div class="news">
       <div><b>🍎 Food bar.</b> Exploring makes you hungry. Hearts only heal when your food bar is full enough, so keep snacks handy! Right-click with food to eat, or press <b>F</b>.</div>
       <div><b>🫐 Finding food.</b> Pick berries from bushes, find apples when you break tree leaves, and dig grass for carrot seeds to plant. Hoot's shop sells snacks too.</div>
@@ -376,7 +376,7 @@ export class UI {
       <div class="roomcode">${n.code}</div>${n.ips && n.ips.length ? `<p style="font-size:14px;color:var(--dim)">If the code doesn't work, they can type this address instead: <b>${n.ips.map(esc).join('</b> or <b>')}</b></p>` : ''}
       ${this.pendingHTML()}
       <h3>Playing now (${n.count})</h3><div class="mprow"><span>⭐ ${esc(g.state.name)} (you)</span></div>${list}
-      <p style="font-size:14px;color:var(--dim)">If Windows asks about MayCraft and networks, choose <b>Allow</b>. Everyone keeps their own pack, quests and math progress.</p>
+      <p style="font-size:14px;color:var(--dim)">If Windows asks about MayQuest and networks, choose <b>Allow</b>. Everyone keeps their own pack, quests and math progress.</p>
       <div class="row" style="margin-top:10px"><button class="danger" data-act="mpStop">Stop playing together</button></div>`;
     }
     if (n.role === 'guest') {
@@ -439,9 +439,9 @@ export class UI {
       g.checkUpdate(true).then(r => {
         t.disabled = false;
         if (!r) st.textContent = 'Updates work in the installed game.';
-        else if (r.offline) st.textContent = "Couldn't reach the MayCraft website.";
+        else if (r.offline) st.textContent = "Couldn't reach the MayQuest website.";
         else if (!r.available) st.textContent = "You're up to date!";
-        else if (r.reinstall) st.textContent = `Version ${r.version} needs a fresh download from the MayCraft website.`;
+        else if (r.reinstall) st.textContent = `Version ${r.version} needs a fresh download from the MayQuest website.`;
         else { st.innerHTML = `Version ${esc(r.version)} is ready. <button data-act="updNow" class="go">Update now</button>`; }
       }); return;
     }
